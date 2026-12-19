@@ -127,8 +127,14 @@ section:last-of-type{border-bottom:0}
 h1{font-weight:600;letter-spacing:-.035em;font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:1.14;margin:0}
 h1 .row{display:block;white-space:nowrap}
 h1 .outline{font-family:var(--serif);font-style:italic;font-weight:450;letter-spacing:-.02em;color:var(--muted)}
-h1 .hl{background:linear-gradient(92deg,var(--accent),var(--sage));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+/* "performance": o gradiente desliza do roxo para o verde conforme a rolagem
+   (--perf vai de 0 a 1 via JS) e a palavra acende levemente por dentro */
+h1 .hl{--perf:0;
+  background:linear-gradient(92deg,var(--accent) 0%,var(--sage) 62%,var(--sage) 100%);
+  background-size:180% 100%;
+  background-position:calc(var(--perf)*100%) 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:brightness(calc(1 + var(--perf)*.08)) saturate(calc(1 + var(--perf)*.12))}
 /* "dados virarem" não tem descendentes, então o vão até "performance"
    fica maior que entre as outras linhas: compensa puxando a linha para cima */
 h1 .perf{margin-top:-.13em}
@@ -203,16 +209,22 @@ body.renaissance .egg{display:flex}
 .chip:hover{color:var(--ink);transform:translateY(-1px)}
 .chip[aria-pressed="true"]{background:var(--deep);color:var(--deep-ink);border-color:transparent;
   box-shadow:var(--shadow-sm)}
+/* pulso discreto quando um canal é selecionado na animação de entrada do painel */
+@keyframes chip-pop{0%{transform:scale(.92)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+.chip.pop{animation:chip-pop .45s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.chip.pop{animation:none}}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 28px;
   border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .kpi{padding:18px 14px 18px 0}
 .kpi + .kpi{padding-left:14px;border-left:1px solid var(--hair)}
-.kpi b{font-weight:550;font-size:2.5rem;letter-spacing:-.03em;line-height:1;display:block}
+.kpi b{font-weight:550;font-size:2.5rem;letter-spacing:-.03em;line-height:1;display:block;
+  font-variant-numeric:tabular-nums}
 .kpi span{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--faint);
   line-height:1.6;display:block;margin-top:6px}
 .funnel{display:grid;gap:13px;margin-bottom:28px}
 .funnel .fr{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:12px;
   font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+.funnel .fr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .track{height:8px;border-radius:99px;background:var(--hair);overflow:hidden;
   box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
 .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#8f83e0);
@@ -288,13 +300,18 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;
 /* ===== trajetória ===== */
 .tl{border-top:1px solid var(--hair)}
 .tl-item{border-bottom:1px solid var(--hair)}
+/* sem linha no último item: quem separa da seção 05 é a borda da própria seção */
+.tl-item:last-child{border-bottom:0}
 .tl-head{width:100%;text-align:left;display:grid;grid-template-columns:132px 1fr auto 40px;
   gap:22px;align-items:center;padding:26px 10px;border-radius:16px;transition:background .25s}
 .tl-head:hover{background:var(--glass)}
 .tl-head .when{font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;color:var(--muted);
   background:var(--glass);border:1px solid var(--glass-edge);border-radius:99px;
-  padding:6px 0;text-align:center;box-shadow:inset 0 1px 0 var(--glass-inset)}
-.tl-item.now .when{background:var(--accent-soft);color:var(--accent)}
+  padding:6px 0;text-align:center;box-shadow:inset 0 1px 0 var(--glass-inset);
+  transition:background .4s ease,color .4s ease}
+@media(prefers-reduced-motion:reduce){.tl-head .when{transition:none}}
+/* ano em destaque: o da experiência mais próxima do centro da tela ao rolar */
+.tl-item.active .when{background:var(--accent-soft);color:var(--accent)}
 .tl-head .role{font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:600;letter-spacing:-.022em;line-height:1.15}
 .tl-head .org{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;color:var(--faint);
   text-align:right;line-height:1.7}
@@ -425,6 +442,7 @@ footer a:hover{color:var(--accent)}
     <div class="foot">FALE COMIGO
       <a href="https://wa.me/5519994321800?text=Oi%2C%20Jackson!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20marketing%20para%20a%20minha%20empresa." target="_blank" rel="noopener">WhatsApp ↗</a>
       <a href="mailto:jacksonarantes@gmail.com?subject=Consultoria%20de%20marketing%20%E2%80%94%20contato%20pelo%20site">jacksonarantes@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jacksonarantes/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </aside>
 
@@ -623,7 +641,7 @@ footer a:hover{color:var(--accent)}
         realocação de orçamento orientada por performance. <strong>Hoje, orquestro a IA como parte do
         meu processo: a ferramenta executa, a direção estratégica continua humana.</strong></p>
       <div class="tl" id="timeline">
-        <div class="tl-item now">
+        <div class="tl-item now active">
           <button class="tl-head" aria-expanded="false"><span class="when">2024 — HOJE</span>
             <span class="role">Global Digital Media Coordinator</span>
             <span class="org">EGON ZEHNDER<br>CAMPANHAS GLOBAIS</span><span class="plus">+</span></button>
@@ -738,8 +756,7 @@ footer a:hover{color:var(--accent)}
 
     <footer>
       <span>JACKSON ARANTES — MARKETING DIGITAL &amp; PERFORMANCE · DADOS E IA</span>
-      <span><a href="https://wa.me/5519994321800" target="_blank" rel="noopener">WHATSAPP</a> ·
-        <a href="mailto:jacksonarantes@gmail.com">JACKSONARANTES@GMAIL.COM</a></span>
+      <span><a href="https://www.linkedin.com/in/jacksonarantes/" target="_blank" rel="noopener">LINKEDIN ↗</a></span>
     </footer>
   </main>
 </div>
@@ -764,6 +781,25 @@ footer a:hover{color:var(--accent)}
     links.forEach(function(a,i){ a.classList.toggle("on", i===cur); });
   }
   window.addEventListener("scroll",spy,{passive:true}); spy();
+
+  var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* "performance": gradiente do roxo para o verde conforme a rolagem do topo */
+  var hl=$("h1 .hl"), perfTick=false;
+  function updatePerf(){
+    perfTick=false;
+    if(!hl) return;
+    var range=Math.max(320,window.innerHeight*0.85);
+    var p=Math.min(1,Math.max(0,window.scrollY/range));
+    hl.style.setProperty("--perf",p.toFixed(3));
+  }
+  if(hl && !reducedMotion){
+    window.addEventListener("scroll",function(){
+      if(!perfTick){ perfTick=true; requestAnimationFrame(updatePerf); }
+    },{passive:true});
+    window.addEventListener("resize",updatePerf);
+    updatePerf();
+  }
 
   /* menu mobile: aberto no topo, recolhe ao rolar; botão Menu reabre quando quiser */
   var rail=$(".rail"), menuBtn=$("#menu-btn"), shell=$(".shell");
@@ -822,21 +858,50 @@ footer a:hover{color:var(--accent)}
     {need:["social"],text:"Calendário de conteúdo orientado por evidências de performance, não por intuição."},
     {need:["internal"],text:"Sazonalidade e recompra interpretadas diretamente a partir dos dados internos."}
   ];
-  function renderCross(){
+  /* números da leitura integrada contam até o valor (de zero, na entrada do painel) */
+  var shown={sources:0,kpis:0,recs:0,alcance:0,visitas:0,leads:0,clientes:0};
+  var countAnim=null;
+  function writeNumbers(){
+    $("#kpi-sources").textContent=Math.round(shown.sources);
+    $("#kpi-kpis").textContent=Math.round(shown.kpis);
+    $("#kpi-recs").textContent=Math.round(shown.recs);
+    ["alcance","visitas","leads","clientes"].forEach(function(k){
+      $("#f-"+k+"-v").textContent=Math.round(shown[k])+"%";
+    });
+  }
+  function countTo(targets,animate){
+    if(countAnim) cancelAnimationFrame(countAnim);
+    if(!animate || reducedMotion){
+      shown=targets; writeNumbers(); return;
+    }
+    var start={}, k;
+    for(k in shown) start[k]=shown[k];
+    var t0=performance.now(), dur=650;
+    function step(now){
+      var t=Math.min(1,(now-t0)/dur), ease=1-Math.pow(1-t,3);
+      for(var key in targets) shown[key]=start[key]+(targets[key]-start[key])*ease;
+      writeNumbers();
+      countAnim=t<1?requestAnimationFrame(step):null;
+    }
+    countAnim=requestAnimationFrame(step);
+  }
+  function renderCross(animate){
     var g={};
     $$(".chips").forEach(function(box){
       g[box.getAttribute("data-group")]=$$(".chip[aria-pressed='true']",box).length;
     });
     var sources=g.social+g.site+g.paid+g.internal;
     var recs=RULES.filter(function(r){return r.need.every(function(n){return g[n]>0})}).slice(0,4);
-    $("#kpi-sources").textContent=sources;
-    $("#kpi-kpis").textContent=sources===0?0:4+sources*2;
-    $("#kpi-recs").textContent=recs.length;
-    var vals=[["alcance",Math.min(100,g.social*22+g.paid*18)],
-      ["visitas",Math.min(100,(g.site?24:8)+g.site*10+g.social*10+g.paid*12)],
-      ["leads",Math.min(100,(g.site?10:4)+g.site*6+g.paid*11+(g.internal?14:0))],
-      ["clientes",Math.min(100,(g.internal?23:5)+g.paid*7+g.social*4+g.site*3)]];
-    vals.forEach(function(p){ $("#f-"+p[0]).style.width=p[1]+"%"; $("#f-"+p[0]+"-v").textContent=p[1]+"%"; });
+    var vals={alcance:Math.min(100,g.social*22+g.paid*18),
+      visitas:Math.min(100,(g.site?24:8)+g.site*10+g.social*10+g.paid*12),
+      leads:Math.min(100,(g.site?10:4)+g.site*6+g.paid*11+(g.internal?14:0)),
+      clientes:Math.min(100,(g.internal?23:5)+g.paid*7+g.social*4+g.site*3)};
+    if(sources===0) vals={alcance:0,visitas:0,leads:0,clientes:0};
+    countTo({sources:sources,kpis:sources===0?0:4+sources*2,recs:recs.length,
+      alcance:vals.alcance,visitas:vals.visitas,leads:vals.leads,clientes:vals.clientes},animate);
+    ["alcance","visitas","leads","clientes"].forEach(function(k){
+      $("#f-"+k).style.width=vals[k]+"%";
+    });
     var ul=$("#recs"); ul.innerHTML="";
     if(sources===0){
       ul.innerHTML='<li class="empty">Sem fontes conectadas, não há leitura possível — é exatamente esse o ponto de partida de muitas empresas.</li>';
@@ -844,13 +909,44 @@ footer a:hover{color:var(--accent)}
     }
     recs.forEach(function(r){ var li=document.createElement("li"); li.textContent=r.text; ul.appendChild(li); });
   }
+
+  /* entrada do painel: na primeira vez que ele aparece na tela, os canais padrão
+     são selecionados um a um e os números sobem de zero até o valor da leitura */
+  var defaultChips=$$(".chip[aria-pressed='true']");
+  var introDone=reducedMotion || !("IntersectionObserver" in window);
+  var introTimers=[], introObserver=null;
+  function cancelIntro(){
+    introTimers.forEach(clearTimeout); introTimers=[];
+    if(introObserver){ introObserver.disconnect(); introObserver=null; }
+    introDone=true;
+  }
   $$(".chip").forEach(function(chip){
     chip.addEventListener("click",function(){
+      if(!introDone) cancelIntro(); /* quem clicou assume o painel */
       chip.setAttribute("aria-pressed",chip.getAttribute("aria-pressed")==="true"?"false":"true");
-      renderCross();
+      renderCross(true);
     });
   });
-  renderCross();
+  if(introDone){
+    renderCross(false);
+  }else{
+    defaultChips.forEach(function(chip){ chip.setAttribute("aria-pressed","false"); });
+    renderCross(false); /* zeros até o painel entrar na tela */
+    introObserver=new IntersectionObserver(function(entries){
+      if(!entries[0].isIntersecting) return;
+      introObserver.disconnect(); introObserver=null;
+      defaultChips.forEach(function(chip,i){
+        introTimers.push(setTimeout(function(){
+          chip.setAttribute("aria-pressed","true");
+          chip.classList.add("pop");
+          setTimeout(function(){ chip.classList.remove("pop"); },500);
+          renderCross(true);
+          if(i===defaultChips.length-1) introDone=true;
+        },200+i*210));
+      });
+    },{threshold:0.12});
+    introObserver.observe($(".console"));
+  }
 
   /* planos */
   var BASE={P:[2500,4500],M:[4000,7000],G:[7000,12000]};
@@ -916,13 +1012,37 @@ footer a:hover{color:var(--accent)}
   });
 
   /* trajetória */
+  var tlItems=$$(".tl-item");
+  function setActiveTl(item){
+    tlItems.forEach(function(it){ it.classList.toggle("active",it===item); });
+  }
+  /* o ano em destaque é o da experiência mais perto do centro da tela;
+     ao passar para a seguinte, o anterior volta à formatação comum */
+  var tlTick=false;
+  function spyTl(){
+    tlTick=false;
+    if(!tlItems.length) return;
+    var line=window.innerHeight*0.42, best=null, bestDist=Infinity;
+    tlItems.forEach(function(item){
+      var r=$(".tl-head",item).getBoundingClientRect();
+      var dist=Math.abs(r.top+r.height/2-line);
+      if(dist<bestDist){ bestDist=dist; best=item; }
+    });
+    if(best) setActiveTl(best);
+  }
+  window.addEventListener("scroll",function(){
+    if(!tlTick){ tlTick=true; requestAnimationFrame(spyTl); }
+  },{passive:true});
+  window.addEventListener("resize",spyTl);
   $$(".tl-head").forEach(function(head){
     head.addEventListener("click",function(){
       var item=head.parentNode, open=item.classList.toggle("open");
       head.setAttribute("aria-expanded",open?"true":"false");
+      setActiveTl(item);
     });
   });
   var first=$(".tl-item .tl-head"); if(first) first.click();
+  spyTl();
 })();
 </script>
 </body>
