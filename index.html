@@ -423,14 +423,38 @@ footer a:hover{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){
   .rail,.rail nav,.rail .name,.menu-btn span{transition:none!important}
 }
+#orb{display:block;width:100%;max-width:440px;height:auto;margin:14px 0}
+#orb text{fill:var(--ink);font-size:13px;font-weight:600;text-anchor:middle}
+#orb .ring{fill:none;stroke:var(--hair-strong);stroke-dasharray:3 5}
+#orb .pill{fill:var(--glass-strong);stroke:var(--hair-strong)}
+#orb .paid{stroke:var(--accent);stroke-width:1.5}
+.goals{margin-top:44px}
+.goals h2{font-size:1.3rem;margin:0 0 14px}
+.goal{border:1px solid var(--hair-strong);border-radius:99px;padding:10px 20px;margin:0 6px 8px 0;background:var(--glass);font-weight:600}
+.goal[aria-pressed="true"]{background:var(--deep);color:var(--deep-ink)}
+#goal-out{max-width:40em;color:var(--muted)}
+#goal-out a{margin-right:18px;font-weight:600}
+summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+.why{margin:0 0 20px;color:var(--muted);max-width:42em}
+.trail{position:sticky;top:12px;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px;margin-bottom:12px;border-radius:20px;border:1px solid var(--glass-edge);background:var(--glass-strong);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.trail a{text-decoration:none;font-size:.72rem;color:var(--muted);min-width:0}
+.trail b{display:block;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:980px){.menu-btn{width:44px;height:44px;justify-content:center;padding:0}
+.menu-btn span,.rail.open .menu-btn span{width:20px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transform:none}
+.trail{top:98px;background:var(--bg);padding:10px 12px;gap:6px}.trail b{font-size:.78rem}}
+.tl-head{grid-template-columns:132px 1fr 40px}
+.tl-head .role small{display:block;font-size:.9rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:4px}
+@media(max-width:980px){.tl-head{grid-template-columns:96px 1fr 32px}}
+.hero-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){.plan{grid-template-columns:minmax(0,1fr);gap:8px}.plan .price{grid-column:1}}
 </style>
 </head>
 <body>
 <div class="shell">
 
-  <aside class="rail open">
+  <aside class="rail">
     <div class="name">Jackson Arantes</div>
-    <button class="menu-btn" id="menu-btn" aria-expanded="true" aria-controls="rail-nav">Menu <span aria-hidden="true">▾</span></button>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="rail-nav" aria-label="Menu"><span aria-hidden="true"></span></button>
     <p class="where">MARKETING DIGITAL<br>&amp; PERFORMANCE</p>
     <nav aria-label="Seções" id="rail-nav">
       <a href="#inicio" class="on"><span class="n">01</span>Início</a>
@@ -457,39 +481,36 @@ footer a:hover{color:var(--accent)}
         <span class="row perf"><span class="hl">performance</span></span>
         <span class="row">através da IA<span class="arrow" aria-hidden="true">↗</span></span>
       </h1>
+      <div class="goals" id="metas">
+        <h2>Onde você quer ser visto?</h2>
+        <div role="group" aria-label="Meta de visibilidade">
+          <button class="goal" data-goal="found" aria-pressed="false">Ser encontrado</button>
+          <button class="goal" data-goal="known" aria-pressed="false">Ser lembrado</button>
+          <button class="goal" data-goal="sell" aria-pressed="false">Vender mais</button>
+        </div>
+        <div id="goal-out" aria-live="polite" hidden>
+          <svg id="orb" viewBox="0 0 400 400" role="img"></svg>
+          <p id="goal-text"></p>
+          <details><summary>Por quê?</summary><p id="goal-why"></p></details>
+          <a href="#trabalho">Ver as fontes acesas ↗</a> <a href="#planos">Montar meu pacote ↗</a>
+        </div>
+      </div>
       <div class="hero-grid">
         <div>
-          <p class="lede">Instagram de um lado, site e busca orgânica do outro, mídia em veiculação,
-            a marca aparecendo (ou não) nas respostas geradas por IA, vendas acontecendo,
-            e nenhuma leitura que conecte tudo isso. É nesse ponto que eu atuo: integro esses números,
-            separo o que é relevante do ruído e traduzo o conjunto em um <strong>plano claro e
-            priorizado, pronto para sair do papel</strong>. A IA amplia a capacidade de análise;
-            a direção, o critério e a responsabilidade pela leitura são meus.</p>
+          <p class="lede">Conecto mídia, social, site, busca, IA e vendas em <strong>um plano claro</strong>. A IA amplia a análise; a direção é minha.</p>
           <div class="hero-actions">
-            <a class="btn" href="https://wa.me/5519994321800?text=Oi%2C%20Jackson!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20marketing%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Falar no WhatsApp ↗</a>
-            <a class="btn ghost" href="#planos">Formas de trabalharmos juntos</a>
+            <a class="btn" href="#planos">Fazer um orçamento ↗</a>
             <a class="btn ghost" href="#trabalho">Como eu trabalho</a>
           </div>
         </div>
-        <aside class="sticker" aria-label="Resumo do meu trabalho">
-          <h3>MEU TRABALHO, EM RESUMO ↓</h3>
-          <ul>
-            <li><b>Eu integro</b> social, site, mídia paga, SEO, GEO e os dados internos da empresa.</li>
-            <li><b>Eu interpreto</b> o cruzamento e apresento KPIs, gargalos do funil, pontos de vazamento do orçamento e o quanto a marca aparece e é citada nas respostas de IA.</li>
-            <li><b>Você decide</b> os próximos passos e, se fizer sentido, eu conduzo a execução ao seu lado.</li>
-          </ul>
-          <p class="who">Além das planilhas: <b>yoga, trilhas, cinema, café</b> e Beyoncé no repeat.
-            Cresci em Pernambuco, moro na Santa Cecília e trabalho entre São Paulo e Campinas.</p>
-        </aside>
+        
       </div>
       <div class="proof">
-        <div><div class="big">Nubank</div><p class="lbl">AQUISIÇÃO · MAIOR ORÇAMENTO DA MINHA TRAJETÓRIA</p></div>
-        <div><div class="big">Kavak</div><p class="lbl">AQUISIÇÃO E CANAIS EM ALTO CRESCIMENTO</p></div>
-        <div><div class="big">Lalamove</div><p class="lbl">PERFORMANCE CRUZANDO MÍDIA E OPERAÇÃO</p></div>
-        <div><div class="big">Egon Zehnder</div><p class="lbl">GLOBAL DIGITAL MEDIA COORDINATOR · HOJE</p></div>
+        <div><div class="big">Nubank</div><p class="lbl">AQUISIÇÃO</p></div>
+        <div><div class="big">Kavak</div><p class="lbl">CANAIS</p></div>
+        <div><div class="big">Lalamove</div><p class="lbl">MÍDIA E OPERAÇÃO</p></div>
+        <div><div class="big">Egon Zehnder</div><p class="lbl">HOJE</p></div>
       </div>
-      <div class="egg" role="status"><span>RENAISSANCE MODE ATIVADO.</span>
-        <span class="mono">CUFF IT · ALIEN SUPERSTAR · BREAK MY SOUL · PLASTIC OFF THE SOFA · HEATED</span></div>
     </section>
     <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
@@ -498,14 +519,10 @@ footer a:hover{color:var(--accent)}
       <div class="sec-head"><span class="no">02</span>
         <h2>Você não precisa dominar IA. Precisa de direção para o <em>próximo passo.</em></h2>
         <p class="aside">ATIVE E DESATIVE AS FONTES E OBSERVE A LEITURA ↓</p></div>
-      <p class="intro">Integro os dados que sua empresa já produz, cruzo as fontes entre si e entrego
-        uma leitura estruturada: <strong>o que está gerando resultado, onde o orçamento se perde e
-        o que priorizar.</strong> Isso inclui SEO e GEO: o quanto a sua marca aparece nos resultados
-        gerados por IA, quantas citações e menções ela recebe e quais ações aumentam essa presença.
-        Sua equipe passa a executar um plano com prioridades claras, e a operação ganha direção.</p>
+      
 
       <div class="console">
-        <div class="console-bar"><i></i><i></i><i></i><span>cruzamento_de_dados · painel ao vivo</span></div>
+        <div class="console-bar"><i></i><i></i><i></i><span>cruzamento_de_dados · simulação ilustrativa</span></div>
         <div class="console-body">
           <div class="console-col">
             <h3>FONTES DE DADOS</h3>
@@ -558,86 +575,79 @@ footer a:hover{color:var(--accent)}
 
       <div class="steps">
         <article><span class="n">01</span><h3>Integração</h3>
-          <p>Social, site, mídia paga, SEO, GEO e dados internos reunidos em uma única leitura, sem depender de capturas isoladas de cada plataforma.</p></article>
+          <p>Todas as fontes numa leitura só.</p></article>
         <article><span class="n">02</span><h3>Interpretação</h3>
-          <p>Funil, custo real de aquisição, pontos de vazamento do orçamento e presença da marca nos resultados gerados por IA, com ações para ampliar citações e menções. A IA amplia a velocidade da análise; a interpretação e o critério são meus.</p></article>
+          <p>Onde há resultado e onde há desperdício.</p></article>
         <article><span class="n">03</span><h3>Direção</h3>
-          <p>Um relatório objetivo, com prioridades definidas: o que fazer, em que ordem e, igualmente importante, o que descontinuar.</p></article>
+          <p>O que fazer primeiro e o que parar.</p></article>
       </div>
     </section>
 
     <!-- ===== 03 PLANOS ===== -->
     <section id="planos">
       <div class="sec-head"><span class="no">03</span>
-        <h2>P, M ou G: qual nível de <em>atuação</em> você procura?</h2>
+        <h2>Comece pelo essencial e <em>combine</em> o resto.</h2>
         <p class="aside">PJ · POR PROJETO OU POR MÊS · CAMPINAS E SÃO PAULO</p></div>
-      <p class="intro">Nos três formatos, você recebe a leitura completa dos seus números.
-        <strong>O que muda é o nível da minha atuação na execução.</strong> Selecione um plano e
-        ajuste os parâmetros à estrutura da sua empresa.</p>
+      <p class="intro">Comece pelo diagnóstico e some o que precisar.</p>
+
+      <nav class="trail" aria-label="Sua decisão até aqui">
+        <a href="#metas">Meta<b id="t-goal">escolher</b></a>
+        <a href="#in-channels">Canais<b id="t-ch"></b></a>
+        <a href="#num-budget">Verba<b id="t-budget"></b></a>
+        <a href="#estimate-value">Pacote<b id="t-pack"></b></a>
+      </nav>
+      <details class="why"><summary>Por que o pacote muda de tamanho?</summary><p>Meta, canais e verba definem o escopo. Os detalhes vão na proposta.</p></details>
 
       <div class="plan-rows" id="plans">
         <button class="plan" data-plan="P" aria-pressed="false">
           <span class="letter">P</span>
           <span><h3>Diagnóstico e plano</h3>
-            <p class="tag">Para quem busca clareza sobre o problema e prefere conduzir a execução com a equipe interna.</p>
-            <ul><li>Conexão e cruzamento das fontes existentes, incluindo SEO e GEO</li>
-              <li>Relatório completo: KPIs, gargalos, presença e citações em IA, recomendações priorizadas</li>
-              <li>Plano de ação para o time interno</li>
-              <li>Sem execução de mídia nem de conteúdo</li></ul></span>
-          <span class="price">PROJETO ÚNICO<b>R$ 2.500 a 4.500</b></span>
+            <ul><li>Leitura dos dados</li><li>Plano de ação</li></ul></span>
+          <span class="price">PONTO DE PARTIDA<b>Base</b></span>
         </button>
         <button class="plan" data-plan="M" aria-pressed="true">
           <span class="letter">M</span>
           <span><h3>Relatório + mídia paga</h3>
-            <p class="tag">Para quem quer transformar o plano em execução, não apenas recebê-lo em uma apresentação.</p>
-            <ul><li>Tudo do P, com relatório mensal de performance, SEO e GEO</li>
-              <li>Execução da mídia paga: estrutura, testes e otimização</li>
-              <li>1 canal pago incluso na gestão</li>
-              <li>Scheduling e acompanhamento inclusos</li></ul></span>
-          <span class="price">MENSAL<b>R$ 4.000 a 7.000/mês</b></span>
+            <ul><li>Tudo do P</li><li>Gestão de mídia paga</li></ul></span>
+          <span class="price">SOMA AO P<b>+ Mídia</b></span>
         </button>
         <button class="plan" data-plan="G" aria-pressed="false">
           <span class="letter">G</span>
           <span><h3>Mídia paga + social</h3>
-            <p class="tag">Para quem busca uma operação conduzida de forma contínua, com mídia e social sob a mesma leitura.</p>
-            <ul><li>Tudo do M</li>
-              <li>Social orgânico: 1 post/semana por rede</li>
-              <li>Scheduling e relatório de cada rede</li>
-              <li>Mais posts ou redes: sob consulta</li></ul></span>
-          <span class="price">MENSAL<b>R$ 7.000 a 12.000/mês</b></span>
+            <ul><li>Tudo do M</li><li>Social orgânico</li></ul></span>
+          <span class="price">SOMA AO M<b>+ Social</b></span>
         </button>
       </div>
 
       <div class="config">
         <div class="sliders">
-          <h3>AJUSTE À SUA OPERAÇÃO</h3>
+          <h3>COMBINE OS SERVIÇOS</h3>
           <div class="slider-row" id="row-channels">
             <label>Canais de mídia paga <output id="out-channels">1 canal</output></label>
-            <input type="range" id="in-channels" min="1" max="4" step="1" value="1"></div>
+            <input type="range" id="in-channels" min="0" max="4" step="1" value="1"></div>
           <div class="slider-row" id="row-budget">
-            <label>Verba mensal investida em mídia <output id="out-budget">até R$ 10 mil</output></label>
-            <input type="range" id="in-budget" min="0" max="2" step="1" value="0"></div>
+            <label for="in-budget">Verba mensal de mídia paga</label>
+            <div style="display:flex;align-items:center;gap:8px;font-weight:600;margin:6px 0">R$
+              <input type="number" id="num-budget" min="0" step="500" value="0" inputmode="numeric" aria-label="Digite a verba mensal em reais" style="width:10rem;font:inherit;font-size:16px;color:var(--ink);background:var(--glass-strong);border:1px solid var(--hair-strong);border-radius:12px;padding:8px 12px"></div>
+            <input type="range" id="in-budget" min="0" max="10000" step="500" value="0" aria-label="Verba mensal de mídia, de zero a 10 mil reais">
+            <p class="note" style="margin:4px 0 0;font-size:.8rem">Zero também vale. Investe mais de R$ 10 mil? Digite o valor no campo.</p></div>
           <div class="slider-row" id="row-networks" hidden>
-            <label>Redes sociais no plano G <output id="out-networks">1 rede</output></label>
-            <input type="range" id="in-networks" min="1" max="3" step="1" value="1"></div>
+            <label>Redes sociais (conteúdo orgânico) <output id="out-networks">nenhuma</output></label>
+            <input type="range" id="in-networks" min="0" max="3" step="1" value="0"></div>
           <div class="slider-row" id="row-posts" hidden>
             <label>Posts por semana, por rede <output id="out-posts">1 post</output></label>
             <input type="range" id="in-posts" min="1" max="3" step="1" value="1"></div>
-          <p class="note" style="margin-top:16px;font-size:.8rem">Critérios de dimensionamento: um canal pago está incluso na gestão;
-            cada canal adicional acrescenta cerca de 30%. O investimento também varia conforme a faixa de
-            verba (até R$ 10 mil · R$ 10 a 30 mil · acima de R$ 30 mil). No plano G, redes e posts adicionais
-            são avaliados conforme o contexto.</p>
+          
         </div>
         <div class="estimate">
-          <h3>ESTIMATIVA DE INVESTIMENTO</h3>
-          <p class="big" id="estimate-value">R$ 4.000 a 7.000</p>
-          <p id="estimate-desc">Plano M · por mês</p>
-          <a class="btn" id="whatsapp-proposal" href="https://wa.me/5519994321800" target="_blank" rel="noopener">Enviar esta estimativa no WhatsApp ↗</a>
-          <button class="btn" id="copy-proposal">Copiar resumo da proposta</button>
+          <h3>SEU PACOTE</h3>
+          <p class="big" id="estimate-value">Pacote M</p>
+          <p id="estimate-desc">Relatório + mídia paga</p>
+          <a class="btn" id="whatsapp-proposal" href="https://wa.me/5519994321800" target="_blank" rel="noopener">Pedir orçamento no WhatsApp ↗</a>
+          <button class="btn" id="copy-proposal">Copiar resumo do pacote</button>
         </div>
       </div>
-      <p class="note" style="margin-top:18px">Valores referenciais: o investimento final é definido em conversa,
-        de acordo com o contexto de cada empresa.</p>
+      <p class="note" style="margin-top:18px">Detalhes e valores vão na proposta.</p>
     </section>
 
     <!-- ===== 04 TRAJETÓRIA ===== -->
@@ -645,41 +655,27 @@ footer a:hover{color:var(--accent)}
       <div class="sec-head"><span class="no">04</span>
         <h2>De onde vem o <em>critério.</em></h2>
         <p class="aside">SELECIONE CADA ETAPA PARA EXPANDIR ↓</p></div>
-      <p class="intro">Anos à frente de aquisição e canais em operações de grande escala: funil, projeções e
-        realocação de orçamento orientada por performance. <strong>Hoje, orquestro a IA como parte do
-        meu processo: a ferramenta executa, a direção estratégica continua humana.</strong></p>
+      
       <div class="tl" id="timeline">
         <div class="tl-item now active">
           <button class="tl-head" aria-expanded="false"><span class="when">2024 · HOJE</span>
-            <span class="role">Global Digital Media Coordinator</span>
-            <span class="org">EGON ZEHNDER<br>CAMPANHAS GLOBAIS</span><span class="plus">+</span></button>
-          <div class="tl-body">Coordenação do time de Digital, com campanhas globais e leitura de
-            performance entre canais e mercados.
-            <ul><li>Estratégia de canais e orçamento em escala global</li>
-              <li>KPIs e performance indicators para decisão executiva</li></ul></div>
+            <span class="role">Egon Zehnder<small>Global Digital Media Coordinator</small></span><span class="plus">+</span></button>
+          <div class="tl-body">Campanhas globais, canais, orçamento e KPIs.</div>
         </div>
         <div class="tl-item">
           <button class="tl-head" aria-expanded="false"><span class="when">2021 · 2023</span>
-            <span class="role">Growth Marketing Manager</span>
-            <span class="org">NUBANK</span><span class="plus">+</span></button>
-          <div class="tl-body">Campanhas de aquisição BAU para usuários do cartão de crédito Roxinho tradicional.
-            <ul><li>Meta, Google, TikTok e canais de teste (app partners)</li>
-              <li>O maior orçamento de mídia paga da minha trajetória</li>
-              <li>Funil, forecasting e realocação de verba entre canais</li></ul></div>
+            <span class="role">Nubank<small>Growth Marketing Manager</small></span><span class="plus">+</span></button>
+          <div class="tl-body">Aquisição para o cartão Roxinho em Meta, Google, TikTok e parceiros.</div>
         </div>
         <div class="tl-item">
           <button class="tl-head" aria-expanded="false"><span class="when">2021</span>
-            <span class="role">Digital Performance Specialist</span>
-            <span class="org">KAVAK BRASIL</span><span class="plus">+</span></button>
-          <div class="tl-body">Aquisição e análise de canais numa operação de alto crescimento,
-            com leitura de funil de ponta a ponta.</div>
+            <span class="role">Kavak<small>Digital Performance Specialist</small></span><span class="plus">+</span></button>
+          <div class="tl-body">Aquisição e análise de funil.</div>
         </div>
         <div class="tl-item">
           <button class="tl-head" aria-expanded="false"><span class="when">2020 · 2021</span>
-            <span class="role">Digital Marketing Analyst LATAM</span>
-            <span class="org">LALAMOVE</span><span class="plus">+</span></button>
-          <div class="tl-body">Performance e canais de aquisição, cruzando mídia com operação,
-            a base da abordagem que hoje estrutura a minha consultoria.</div>
+            <span class="role">Lalamove<small>Digital Marketing Analyst LATAM</small></span><span class="plus">+</span></button>
+          <div class="tl-body">Performance cruzando mídia e operação.</div>
         </div>
       </div>
     </section>
@@ -745,19 +741,15 @@ footer a:hover{color:var(--accent)}
     <section id="contato">
       <div class="sec-head"><span class="no">06</span>
         <h2>Vamos <em>conversar?</em></h2></div>
-      <p class="intro">Me conte, em poucas linhas, o que você vende, onde anuncia hoje e o que
-        não está funcionando. <strong>Eu respondo pessoalmente</strong> e, se fizer sentido,
-        marcamos uma conversa sem compromisso.</p>
+      <p class="intro">Conte o que você vende e onde quer chegar.</p>
       <div class="contact-grid">
         <a class="contact-card" href="https://wa.me/5519994321800?text=Oi%2C%20Jackson!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20marketing%20para%20a%20minha%20empresa." target="_blank" rel="noopener">
           <p class="lbl">WHATSAPP</p>
           <p class="val">+55 19 99432-1800</p>
-          <p class="hint">O caminho mais rápido: a mensagem já vai preenchida, é só completar. ↗</p>
         </a>
         <a class="contact-card alt" href="mailto:jacksonarantes@gmail.com?subject=Consultoria%20de%20marketing%3A%20contato%20pelo%20site">
           <p class="lbl">E-MAIL</p>
           <p class="val">jacksonarantes@gmail.com</p>
-          <p class="hint">Prefere escrever com calma? Me mande o contexto por e-mail. ↗</p>
         </a>
       </div>
     </section>
@@ -811,7 +803,7 @@ footer a:hover{color:var(--accent)}
 
   /* menu mobile: aberto no topo, recolhe ao rolar; botão Menu reabre quando quiser */
   var rail=$(".rail"), menuBtn=$("#menu-btn"), shell=$(".shell");
-  var menuOpen=true, manualClose=false, openY=0, expandedPad="";
+  var menuOpen=false, manualClose=false, openY=0, expandedPad="";
   function setMenu(open){
     menuOpen=open;
     rail.classList.toggle("open",open);
@@ -845,11 +837,11 @@ footer a:hover{color:var(--accent)}
     var y=window.scrollY;
     rail.classList.toggle("scrolled",y>140);
     if(y>140 && menuOpen && Math.abs(y-openY)>110){ manualClose=false; setMenu(false); }
-    if(y<40 && !menuOpen && !manualClose){ openY=0; setMenu(true); }
+    
   },{passive:true});
   window.addEventListener("resize",fitShell);
   window.addEventListener("load",fitShell);
-  fitShell();
+  fitShell(true);
 
   /* toast */
   var toast=$("#toast"), timer;
@@ -857,16 +849,16 @@ footer a:hover{color:var(--accent)}
     clearTimeout(timer); timer=setTimeout(function(){toast.classList.remove("show")},3200); }
   /* cruzamento */
   var RULES=[
-    {need:["search","site"],text:"SEO e GEO cruzados com o site: o quanto a marca aparece e é citada nas respostas de IA, e quais páginas sustentam (ou limitam) essa presença."},
-    {need:["paid","internal"],text:"CAC real por canal: mídia paga cruzada com vendas, não apenas com cliques."},
-    {need:["paid","site"],text:"Identificação dos pontos de vazamento do orçamento entre o clique e a conversão."},
-    {need:["social","site"],text:"Quais conteúdos orgânicos geram visitas qualificadas e quais apenas geram engajamento."},
-    {need:["social","internal"],text:"Do conteúdo ao pedido: quais redes geram clientes, não apenas audiência."},
-    {need:["site","internal"],text:"Funil completo: visita → lead → cliente, com a taxa de cada etapa."},
-    {need:["paid"],text:"Realocação de verba entre canais pagos, orientada pelo custo por resultado."},
-    {need:["social"],text:"Calendário de conteúdo orientado por evidências de performance, não por intuição."},
-    {need:["internal"],text:"Sazonalidade e recompra interpretadas diretamente a partir dos dados internos."},
-    {need:["search"],text:"Ações para aumentar citações e menções da marca nos resultados gerados por IA, a partir da leitura de SEO e GEO."}
+    {need:["search","site"],text:"Onde a marca aparece na busca e na IA."},
+    {need:["paid","internal"],text:"CAC real por canal."},
+    {need:["paid","site"],text:"Onde a verba se perde."},
+    {need:["social","site"],text:"Conteúdo que traz visita qualificada."},
+    {need:["social","internal"],text:"Redes que geram clientes."},
+    {need:["site","internal"],text:"Funil da visita ao cliente."},
+    {need:["paid"],text:"Verba no canal que rende."},
+    {need:["social"],text:"Conteúdo guiado por dados."},
+    {need:["internal"],text:"Sazonalidade e recompra."},
+    {need:["search"],text:"Como ser mais citado pela IA."}
   ];
   /* números da leitura integrada contam até o valor (de zero, na entrada do painel) */
   var shown={sources:0,kpis:0,recs:0,alcance:0,visitas:0,leads:0,clientes:0};
@@ -958,60 +950,52 @@ footer a:hover{color:var(--accent)}
     introObserver.observe($(".console"));
   }
 
-  /* planos */
-  var BASE={P:[2500,4500],M:[4000,7000],G:[7000,12000]};
-  var NAMES={P:"Diagnóstico e plano",M:"Relatório + mídia paga",G:"Mídia paga + social"};
-  var BUDGET=[{label:"até R$ 10 mil",desc:"verba até R$ 10 mil/mês",mult:1},
-    {label:"R$ 10 a 30 mil",desc:"verba de R$ 10 a 30 mil/mês",mult:1.2},
-    {label:"acima de R$ 30 mil",desc:"verba acima de R$ 30 mil/mês",mult:1.45}];
-  var plan="M";
-  function fmt(v){return "R$ "+(Math.round(v/100)*100).toLocaleString("pt-BR")}
+  /* planos: combinação de serviços, sem preços */
   function estimate(){
-    var channels=+$("#in-channels").value, budget=BUDGET[+$("#in-budget").value];
-    var networks=+$("#in-networks").value, posts=+$("#in-posts").value;
-    $("#out-channels").textContent=channels+(channels===1?" canal":" canais");
-    $("#out-budget").textContent=budget.label;
-    $("#out-networks").textContent=networks+(networks===1?" rede":" redes");
-    $("#out-posts").textContent=posts+(posts===1?" post":" posts");
-    var isP=plan==="P", isG=plan==="G";
-    $("#row-channels").hidden=isP; $("#row-budget").hidden=isP;
-    $("#row-networks").hidden=!isG; $("#row-posts").hidden=!isG;
-    var mult=1, parts=[];
-    if(!isP){ mult*=1+(channels-1)*0.30; mult*=budget.mult;
-      parts.push(channels+(channels===1?" canal pago":" canais pagos"),budget.desc);
-    } else parts.push("projeto único, sem execução");
-    if(isG){ mult*=1+(networks-1)*0.20+(posts-1)*0.15;
-      parts.push(networks+(networks===1?" rede":" redes")+", "+posts+(posts===1?" post/semana":" posts/semana")); }
-    var lo=BASE[plan][0]*mult, hi=BASE[plan][1]*mult;
-    $("#estimate-value").textContent=fmt(lo)+" a "+fmt(hi).replace("R$ ","");
-    $("#estimate-desc").textContent="PLANO "+plan+" ("+NAMES[plan]+") · "+(isP?"projeto único":"por mês")+" · "+parts.join(" · ");
-    var waText="Oi, Jackson! Vim pelo seu site e tenho interesse no Plano "+plan+" ("+NAMES[plan]+"), "+
-      "estimativa de "+fmt(lo)+" a "+fmt(hi)+(isP?" (projeto único)":"/mês")+": "+parts.join(" · ")+
-      ". Podemos conversar?";
-    $("#whatsapp-proposal").href="https://wa.me/5519994321800?text="+encodeURIComponent(waText);
-    return {lo:lo,hi:hi,parts:parts,isP:isP};
+    var c=+$("#in-channels").value, v=Math.max(0,+$("#num-budget").value||0),
+        n=+$("#in-networks").value, p=+$("#in-posts").value;
+    var size=n?"G":c?"M":"P", parts=["diagnóstico e plano"];
+    $("#out-channels").textContent=c?c+(c===1?" canal":" canais"):"nenhum";
+    $("#out-networks").textContent=n?n+(n===1?" rede":" redes"):"nenhuma";
+    $("#out-posts").textContent=p+(p===1?" post":" posts");
+    $("#row-posts").hidden=!n;
+    if(c) parts.push(c+(c===1?" canal de mídia paga":" canais de mídia paga")+(v?" (verba de R$ "+v.toLocaleString("pt-BR")+"/mês)":" (verba a definir)"));
+    if(n) parts.push(n+(n===1?" rede social":" redes sociais")+", "+p+(p===1?" post":" posts")+" por semana em cada");
+    var list=parts.join(" + ");
+    $("#estimate-value").textContent="Pacote "+size;
+    $("#estimate-desc").textContent=list;
+    $$("#plans .plan").forEach(function(el){el.setAttribute("aria-pressed",el.getAttribute("data-plan")===size?"true":"false")});
+    var msg="Oi, Jackson! Vim pelo seu site e quero um orçamento do Pacote "+size+": "+list+".";
+    $("#whatsapp-proposal").href="https://wa.me/5519994321800?text="+encodeURIComponent(msg);
+    return msg;
   }
+  var PRESET={P:[0,0],M:[1,0],G:[1,1]};
   $$("#plans .plan").forEach(function(card){
     card.addEventListener("click",function(){
-      plan=card.getAttribute("data-plan");
-      $$("#plans .plan").forEach(function(c){c.setAttribute("aria-pressed",c===card?"true":"false")});
+      var v=PRESET[card.getAttribute("data-plan")];
+      $("#in-channels").value=v[0]; $("#in-networks").value=v[1];
+      if(!v[0]){ $("#num-budget").value=0; $("#in-budget").value=0; }
       estimate();
     });
   });
-  ["in-channels","in-budget","in-networks","in-posts"].forEach(function(id){
-    document.getElementById(id).addEventListener("input",estimate);
+  ["in-channels","in-networks","in-posts"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",function(){
+      if(id==="in-channels" && +this.value===0){ $("#num-budget").value=0; $("#in-budget").value=0; }
+      estimate();
+    });
   });
+  /* verba: barra até 10 mil, campo livre para valores maiores; zero = sem mídia paga */
+  function setBudget(v){
+    if(v>0 && +$("#in-channels").value===0) $("#in-channels").value=1;
+    if(!(v>0)) $("#in-channels").value=0;
+    estimate();
+  }
+  $("#in-budget").addEventListener("input",function(){ $("#num-budget").value=this.value; setBudget(+this.value); });
+  $("#num-budget").addEventListener("input",function(){ $("#in-budget").value=Math.min(10000,+this.value||0); setBudget(+this.value); });
   estimate();
   $("#copy-proposal").addEventListener("click",function(){
-    var e=estimate();
-    var text="Proposta: Jackson Arantes (Marketing Digital & Performance, dados e IA)\n"+
-      "Plano "+plan+" ("+NAMES[plan]+"): "+fmt(e.lo)+" a "+fmt(e.hi)+(e.isP?" (projeto único)":"/mês")+"\n"+
-      "Contexto: "+e.parts.join(" · ")+"\n"+
-      "Entrega comum: relatório com KPIs, indicadores de performance e recomendações, "+
-      "cruzando social, site (GA), mídia paga, SEO, GEO e dados internos, "+
-      "incluindo a presença e as citações da marca nos resultados gerados por IA.\n"+
-      "Contratação PJ · Campinas e São Paulo · valores de referência, a fechar na conversa.";
-    function done(){showToast("Resumo da proposta copiado.")}
+    var text=estimate();
+    function done(){showToast("Resumo do pacote copiado.")}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,function(){fallback()});
     } else fallback();
@@ -1054,6 +1038,70 @@ footer a:hover{color:var(--accent)}
   });
   var first=$(".tl-item .tl-head"); if(first) first.click();
   spyTl();
+})();
+</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var G={
+    found:{name:"Ser encontrado",ch:0,net:0,chips:["SEO","GEO","Citações em IA","Google Analytics"],text:"Busca e respostas de IA primeiro. Dá para começar sem mídia paga.",why:"Quem já está procurando usa buscadores e assistentes. Antes de pagar por atenção, vale saber se a sua marca aparece ali."},
+    known:{name:"Ser lembrado",ch:1,net:1,chips:["Instagram","Meta Ads","Menções da marca","Google Analytics"],text:"Presença constante: conteúdo orgânico com um canal pago de apoio.",why:"Lembrança vem de repetição. O orgânico sustenta a conversa e a mídia amplia quem a vê."},
+    sell:{name:"Vender mais",ch:2,net:0,chips:["Meta Ads","Google Ads","Google Analytics","Landing Page","Vendas","CRM"],text:"Mídia paga ligada ao site e às vendas, para acompanhar do clique ao pedido.",why:"Sem cruzar anúncio com venda, dá para otimizar clique e não faturar. Por isso entram os dados internos."}
+  };
+  var goal=null;
+  function fire(id,v){ var e=$(id); e.value=v; e.dispatchEvent(new Event("input")); }
+  function trail(){
+    var c=+$("#in-channels").value, v=+$("#num-budget").value||0;
+    $("#t-goal").textContent=goal?G[goal].name:"escolher";
+    $("#t-ch").textContent=c?c+" pago"+(c>1?"s":""):"sem mídia";
+    $("#t-budget").textContent=v?"R$ "+v.toLocaleString("pt-BR"):(c?"a definir":"R$ 0");
+    $("#t-pack").textContent=$("#estimate-value").textContent.replace("Pacote ","");
+  }
+  all(".goal").forEach(function(b){
+    b.addEventListener("click",function(){
+      goal=b.getAttribute("data-goal"); var g=G[goal];
+      all(".goal").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});
+      all(".chip").forEach(function(c){
+        var want=g.chips.indexOf(c.textContent.trim())>-1;
+        if(want!==(c.getAttribute("aria-pressed")==="true")) c.click();
+      });
+      var paid=(+$("#num-budget").value||0)>0;
+      fire("#in-channels",Math.max(g.ch,paid?1:0)); fire("#in-networks",g.net);
+      $("#goal-text").textContent=g.text; $("#goal-why").textContent=g.why; $("#goal-out").hidden=false;
+      trail();
+    });
+  });
+  $("#whatsapp-proposal").addEventListener("click",function(){
+    if(goal) this.href=this.href.split("%20Meta%3A")[0]+encodeURIComponent(" Meta: "+G[goal].name+".");
+  });
+  document.addEventListener("input",trail);
+  document.addEventListener("click",trail);
+  trail();
+})();
+</script>
+<script>
+/* mapa orbital: fontes acesas no painel por dentro, canais pagos do montador por fora */
+(function(){
+  function all(s){return [].slice.call(document.querySelectorAll(s))}
+  function name(c){return c.textContent.trim()}
+  function draw(){
+    var inner=all(".chips:not([data-group=paid]) .chip[aria-pressed=true]").map(name).slice(0,4);
+    var paid=all("[data-group=paid] .chip[aria-pressed=true]").map(name);
+    ["Meta Ads","Google Ads","TikTok Ads","LinkedIn Ads"].forEach(function(n){if(paid.indexOf(n)<0)paid.push(n)});
+    paid=paid.slice(0,+document.querySelector("#in-channels").value);
+    var h='<circle class="ring" cx="200" cy="200" r="105"/><circle class="ring" cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="42" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="200" y="197">Sua</text><text x="200" y="213">marca</text>';
+    function ring(list,r,start,cls){list.forEach(function(t,i){
+      var a=start+i*2*Math.PI/list.length, w=t.length*7+20, y=200+r*Math.sin(a),
+          x=Math.min(398-w/2,Math.max(2+w/2,200+r*Math.cos(a)));
+      h+='<rect class="pill '+cls+'" x="'+(x-w/2)+'" y="'+(y-14)+'" width="'+w+'" height="28" rx="14"/><text x="'+x+'" y="'+(y+4.5)+'">'+t+'</text>';
+    })}
+    ring(inner,105,.78,""); ring(paid,170,-Math.PI/2,"paid");
+    var o=document.querySelector("#orb");
+    o.innerHTML=h;
+    o.setAttribute("aria-label","Sua marca no centro. Fontes: "+inner.join(", ")+". Mídia paga: "+(paid.join(", ")||"nenhuma"));
+  }
+  document.addEventListener("click",draw);
+  document.addEventListener("input",draw);
 })();
 </script>
 </body>
